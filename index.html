@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아랑 비서실 · ARANG OFFICE</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #16223a;
+      --card: rgba(255, 255, 255, 0.06);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #facc15;
+      --accent-strong: #eab308;
+      --mint: #5eead4;
+      --warm: #fde68a;
+      --pink: #f9a8d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at 20% 10%, #1e293b 0%, var(--bg) 55%, #090d16 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 20px; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 12px #4ade80;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.25); }
+    }
+
+    h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+    .sub { font-size: 0.85rem; color: var(--muted); }
+    .clock {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    /* Office Stage */
+    .office-stage {
+      position: relative;
+      background: linear-gradient(180deg, #1b2845 0%, #162036 62%, #292524 62%, #1c1917 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 28px 24px 24px;
+      overflow: hidden;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .window-bg {
+      position: absolute;
+      top: 22px; right: 28px;
+      width: 140px; height: 92px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #0c192c 0%, #1e3a5f 100%);
+      border: 3px solid #334155;
+      overflow: hidden;
+      opacity: 0.9;
+    }
+    .star {
+      position: absolute;
+      width: 3px; height: 3px; border-radius: 50%;
+      background: #e2e8f0;
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    .moon {
+      position: absolute;
+      top: 14px; right: 18px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #fef08a;
+      box-shadow: 0 0 14px rgba(254, 240, 138, 0.6);
+    }
+
+    .status-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      color: var(--accent);
+      z-index: 2;
+    }
+
+    .desk-scene {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 10px;
+      z-index: 2;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 10px 16px;
+      border-radius: 16px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      margin-bottom: 14px;
+      position: relative;
+      max-width: 90%;
+      text-align: center;
+      animation: floatY 3s ease-in-out infinite;
+    }
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -8px; left: 50%;
+      transform: translateX(-50%);
+      border-width: 8px 8px 0;
+      border-style: solid;
+      border-color: #ffffff transparent transparent;
+    }
+
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Character ㄷ (yellow) */
+    .character-wrap {
+      display: flex;
+      align-items: flex-end;
+      gap: 28px;
+    }
+
+    .arang-char {
+      width: 90px;
+      height: 92px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: breathe 2.6s ease-in-out infinite;
+      cursor: pointer;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-3px) scaleY(1.02); }
+    }
+
+    .d-body {
+      width: 82px;
+      height: 84px;
+      background: linear-gradient(145deg, #fde047, #facc15);
+      border-radius: 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 8px 22px rgba(250, 204, 21, 0.35);
+    }
+    /* ㄷ 오른쪽 트임 표현 */
+    .d-cutout {
+      position: absolute;
+      right: -2px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 36px;
+      background: #1a243d;
+      border-radius: 10px 0 0 10px;
+    }
+    .d-face {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-right: 12px;
+    }
+    .eyes { display: flex; gap: 12px; }
+    .eye {
+      width: 6px; height: 8px;
+      background: #0f172a;
+      border-radius: 50%;
+      animation: blink 4s infinite;
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    .smile {
+      width: 12px; height: 6px;
+      border-bottom: 2.5px solid #0f172a;
+      border-radius: 0 0 12px 12px;
+    }
+
+    /* Desk items */
+    .desk-props {
+      display: flex;
+      align-items: flex-end;
+      gap: 16px;
+    }
+    .laptop {
+      width: 92px; height: 58px;
+      background: #334155;
+      border: 2px solid #64748b;
+      border-radius: 8px 8px 2px 2px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
+    }
+    .laptop-screen {
+      width: 78px; height: 44px;
+      background: #0f172a;
+      border-radius: 4px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .code-line {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--mint);
+      animation: typing 1.6s infinite ease-in-out;
+    }
+    .code-line:nth-child(2) { width: 70%; background: var(--accent); animation-delay: 0.3s; }
+    .code-line:nth-child(3) { width: 85%; background: var(--pink); animation-delay: 0.6s; }
+    @keyframes typing {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    .mug {
+      width: 26px; height: 28px;
+      background: #f8fafc;
+      border-radius: 4px 4px 8px 8px;
+      position: relative;
+    }
+    .mug::after {
+      content: "";
+      position: absolute;
+      right: -7px; top: 6px;
+      width: 7px; height: 12px;
+      border: 3px solid #f8fafc;
+      border-left: none;
+      border-radius: 0 6px 6px 0;
+    }
+    .steam {
+      position: absolute;
+      top: -14px; left: 8px;
+      font-size: 12px;
+      opacity: 0.7;
+      animation: steamUp 2s infinite ease-in-out;
+    }
+    @keyframes steamUp {
+      0% { transform: translateY(3px); opacity: 0.2; }
+      50% { transform: translateY(-2px); opacity: 0.8; }
+      100% { transform: translateY(-6px); opacity: 0.1; }
+    }
+
+    .desk-surface {
+      width: 100%;
+      max-width: 460px;
+      height: 14px;
+      background: linear-gradient(90deg, #78350f, #92400e, #78350f);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .mode-buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 2;
+    }
+    .mode-btn {
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn:hover, .mode-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Dashboard Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel h2 {
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .task-list { list-style: none; display: grid; gap: 10px; }
+    .task-item {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+    .tag.done { background: rgba(74, 222, 128, 0.16); color: #86efac; }
+    .tag.working { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .tag.wait { background: rgba(253, 230, 138, 0.16); color: #fde68a; }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="badge-dot"></span>
+        <div>
+          <h1>아랑 비서실 · 이효인 님 전용 데스크</h1>
+          <div class="sub">SEOUL:MI 운영 · 일정 관리 · 생활 행정 실시간 현황</div>
+        </div>
+      </div>
+      <div class="clock" id="clock">2026-11-27</div>
+    </header>
+
+    <section class="office-stage">
+      <div class="window-bg">
+        <div class="moon"></div>
+        <div class="star" style="top:18px; left:22px;"></div>
+        <div class="star" style="top:42px; left:58px; animation-delay:0.8s;"></div>
+        <div class="star" style="top:28px; left:92px; animation-delay:1.4s;"></div>
+      </div>
+
+      <div class="status-pill" id="statusPill">💻 지금 작업 중 · 아누아 PDRN 블로그 발행 중</div>
+
+      <div class="desk-scene">
+        <div class="speech-bubble" id="speechBubble">
+          대표님, 아누아 PDRN 세럼 글 대표 이미지 맞춰서 올리는 중이에요! ✨
+        </div>
+
+        <div class="character-wrap">
+          <div class="arang-char" id="charBtn" title="아랑(ㄷ) 클릭해 보세요!">
+            <div class="d-body">
+              <div class="d-cutout"></div>
+              <div class="d-face">
+                <div class="eyes">
+                  <div class="eye"></div>
+                  <div class="eye"></div>
+                </div>
+                <div class="smile"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="desk-props">
+            <div class="laptop">
+              <div class="laptop-screen">
+                <div class="code-line"></div>
+                <div class="code-line"></div>
+                <div class="code-line"></div>
+              </div>
+            </div>
+            <div class="mug">
+              <div class="steam">~</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="desk-surface"></div>
+      </div>
+
+      <div class="mode-buttons">
+        <button class="mode-btn active" onclick="setMode('blog', this)">📝 블로그 발행 중</button>
+        <button class="mode-btn" onclick="setMode('tiktok', this)">🎬 틱톡 쇼츠 제작</button>
+        <button class="mode-btn" onclick="setMode('shop', this)">🛍️ 크리에이터샵 관리</button>
+        <button class="mode-btn" onclick="setMode('schedule', this)">📅 일정 · 행정 챙기기</button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>✨ SEOUL:MI 채널 현황</h2>
+        <ul class="task-list">
+          <li class="task-item">
+            <span>틱톡 2편 (한남동 · 아누아 3종)</span>
+            <span class="tag done">게시 완료</span>
+          </li>
+          <li class="task-item">
+            <span>크리에이터샵 · 못산템 컬렉션 5종</span>
+            <span class="tag done">등록 완료</span>
+          </li>
+          <li class="task-item">
+            <span>아누아 PDRN 세럼 블로그 리뷰</span>
+            <span class="tag working">발행 중</span>
+          </li>
+          <li class="task-item">
+            <span>틱톡 3편 제작 & 블로그 데일리</span>
+            <span class="tag wait">내일 10:00</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>📋 챙기고 있는 일정</h2>
+        <ul class="task-list">
+          <li class="task-item">
+            <span>🍀 로또 1252회 당첨 결과 확인</span>
+            <span class="tag wait">11/28 21:00</span>
+          </li>
+          <li class="task-item">
+            <span>🚌 12/7 원주↔서울 고속버스 예매 알림</span>
+            <span class="tag wait">매일 10:30</span>
+          </li>
+          <li class="task-item">
+            <span>📅 12/7 연차신청서 제출 알림</span>
+            <span class="tag wait">12/04 09:00</span>
+          </li>
+          <li class="task-item">
+            <span>📖 환경기능사 매일 공부</span>
+            <span class="tag wait">매일 08:30</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      아랑 비서실 · GitHub Pages 연동 시 언제든 웹 링크로 실시간 확인 가능
+    </footer>
+  </div>
+
+  <script>
+    const modes = {
+      blog: {
+        pill: "💻 지금 작업 중 · 아누아 PDRN 블로그 발행 중",
+        speech: "대표님, 아누아 PDRN 세럼 글 대표 이미지 맞춰서 올리는 중이에요! ✨"
+      },
+      tiktok: {
+        pill: "🎬 숏츠 모드 · 매일 오전 10시 제작 · 오후 2시 예약",
+        speech: "고수수료 K-뷰티 상품 골라서 내일 10시에 3편 가져올게요!"
+      },
+      shop: {
+        pill: "🛍️ 샵 관리 · 못산템 컬렉션 5종 운영 중",
+        speech: "12월 10일 전까지 컬렉션 1건만 팔려도 100만 원 이벤트 자동 응모예요!"
+      },
+      schedule: {
+        pill: "📅 비서 데스크 · 일정과 생활 행정 대기 중",
+        speech: "12/7 서울성모병원 진료랑 버스, 로또 결과까지 빠짐없이 챙기고 있어요."
+      }
+    };
+
+    function setMode(key, btn) {
+      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("statusPill").textContent = modes[key].pill;
+      document.getElementById("speechBubble").textContent = modes[key].speech;
+    }
+
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleString("ko-KR", {
+        month: "2-digit", day: "2-digit", weekday: "short",
+        hour: "2-digit", minute: "2-digit", second: "2-digit"
+      });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
