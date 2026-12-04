@@ -50,6 +50,7 @@
       background: #4ade80;
       box-shadow: 0 0 12px #4ade80;
       animation: pulse 1.8s infinite;
+      flex: 0 0 auto;
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
@@ -58,6 +59,8 @@
 
     h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
     .sub { font-size: 0.85rem; color: var(--muted); }
+
+    .clock-box { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
     .clock {
       font-size: 0.9rem;
       color: var(--accent);
@@ -66,6 +69,15 @@
       padding: 6px 12px;
       border-radius: 999px;
       border: 1px solid rgba(56, 189, 248, 0.25);
+      white-space: nowrap;
+    }
+    .base-date {
+      font-size: 0.76rem;
+      color: var(--muted);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 3px 10px;
+      white-space: nowrap;
     }
 
     /* Office Stage */
@@ -123,6 +135,7 @@
       font-size: 0.88rem;
       color: var(--accent);
       z-index: 2;
+      max-width: 100%;
     }
 
     .desk-scene {
@@ -327,6 +340,7 @@
       font-size: 0.82rem;
       cursor: pointer;
       transition: all 0.2s;
+      font-family: inherit;
     }
     .mode-btn:hover, .mode-btn.active {
       background: rgba(56, 189, 248, 0.2);
@@ -337,8 +351,9 @@
     /* Dashboard Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 16px;
+      align-items: start;
     }
 
     .panel {
@@ -356,6 +371,7 @@
       align-items: center;
       gap: 8px;
     }
+    .panel h2 .when { font-size: 0.76rem; font-weight: 500; color: var(--muted); }
 
     .task-list { list-style: none; display: grid; gap: 10px; }
     .task-item {
@@ -369,6 +385,8 @@
       gap: 10px;
       font-size: 0.88rem;
     }
+    .task-item > span:first-child { display: flex; flex-direction: column; gap: 2px; }
+    .task-item b { font-weight: 700; color: #e2e8f0; }
 
     .tag {
       font-size: 0.74rem;
@@ -376,16 +394,81 @@
       border-radius: 999px;
       white-space: nowrap;
       font-weight: 600;
+      flex: 0 0 auto;
     }
     .tag.done { background: rgba(74, 222, 128, 0.16); color: #86efac; }
     .tag.working { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
     .tag.wait { background: rgba(253, 230, 138, 0.16); color: #fde68a; }
+
+    /* Routine timeline */
+    .timeline { position: relative; display: grid; gap: 10px; padding-left: 4px; }
+    .tl-item {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .tl-time {
+      flex: 0 0 auto;
+      width: 52px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+    .tl-time small { display: block; font-size: 0.66rem; font-weight: 600; color: var(--muted); }
+    .tl-body { display: flex; flex-direction: column; gap: 3px; font-size: 0.87rem; }
+    .tl-body b { color: #e2e8f0; }
+    .tl-body em {
+      font-style: normal;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .routine-head {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--mint);
+      letter-spacing: 0.01em;
+    }
+
+    .hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .hint b { color: #cbd5e1; font-weight: 600; }
+
+    .note {
+      background: rgba(250, 204, 21, 0.07);
+      border: 1px solid rgba(250, 204, 21, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.83rem;
+      color: #fde68a;
+      line-height: 1.55;
+    }
 
     footer {
       text-align: center;
       font-size: 0.82rem;
       color: var(--muted);
       padding-top: 8px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 520px) {
+      .window-bg { width: 104px; height: 70px; top: 16px; right: 16px; }
+      .status-pill { font-size: 0.8rem; padding: 7px 12px; border-radius: 14px; }
+      .speech-bubble { font-size: 0.86rem; }
+      .character-wrap { gap: 18px; }
+      h1 { font-size: 1.06rem; }
+      .clock-box { align-items: flex-start; }
+      header { padding: 14px 16px; }
     }
   </style>
 </head>
@@ -396,10 +479,13 @@
         <span class="badge-dot"></span>
         <div>
           <h1>아랑 비서실 · SEOUL:MI 전용 데스크</h1>
-          <div class="sub">SEOUL:MI 유튜브 쇼츠 · 네이버 클립 · 블로그 · 크리에이터샵 운영 현황</div>
+          <div class="sub">제품 뜯어보기 쇼츠 · 네이버 블로그 · 크리에이터샵 운영 현황</div>
         </div>
       </div>
-      <div class="clock" id="clock">2026-12-02</div>
+      <div class="clock-box">
+        <div class="base-date">최종 업데이트 2026-12-04</div>
+        <div class="clock" id="clock">2026-12-04</div>
+      </div>
     </header>
 
     <section class="office-stage">
@@ -410,11 +496,11 @@
         <div class="star" style="top:28px; left:92px; animation-delay:1.4s;"></div>
       </div>
 
-      <div class="status-pill" id="statusPill">🚀 1주일 무승인 자동화 가동 중 · 유튜브·클립 쇼츠 · 블로그 댓글 30건 루틴 세팅 완료</div>
+      <div class="status-pill" id="statusPill">🗓️ 루틴은 딱 2개 · 월·수·금 블로그 10:00 / 쇼츠 16:00 제작 → 20:00 예약</div>
 
       <div class="desk-scene">
         <div class="speech-bubble" id="speechBubble">
-          대표님, 유튜브·클립 주력 전환에 맞춰 1주일 무승인 자동화랑 블로그 댓글 30건 루틴까지 다 세팅해 뒀어요! ✨
+          대표님, 루틴 전부 정리하고 두 개만 남겼어요. 월·수·금 블로그 10시, 쇼츠는 16시에 만들고 20시에 예약! ✨
         </div>
 
         <div class="character-wrap">
@@ -449,85 +535,118 @@
       </div>
 
       <div class="mode-buttons">
-        <button class="mode-btn active" onclick="setMode('schedule', this)">📅 데일리 자동화 루틴</button>
-        <button class="mode-btn" onclick="setMode('shorts', this)">📺 유튜브·클립 쇼츠</button>
-        <button class="mode-btn" onclick="setMode('blog', this)">📝 블로그·댓글 30건</button>
-        <button class="mode-btn" onclick="setMode('shop', this)">🛍️ 크리에이터샵 20종</button>
+        <button class="mode-btn active" onclick="setMode('schedule', this)">📅 주간 루틴</button>
+        <button class="mode-btn" onclick="setMode('shorts', this)">📺 제품 뜯어보기 쇼츠</button>
+        <button class="mode-btn" onclick="setMode('blog', this)">📝 네이버 블로그</button>
+        <button class="mode-btn" onclick="setMode('shop', this)">🛍️ 크리에이터샵</button>
       </div>
     </section>
 
     <section class="grid">
       <div class="panel">
-        <h2>✨ SEOUL:MI 채널 현황 (12/2 기준)</h2>
-        <ul class="task-list">
-          <li class="task-item">
-            <span>유튜브 쇼츠 (@seoulmi) · 네이버 클립 (@seoulmi8)</span>
-            <span class="tag done">EP01~07 · 단품 5편</span>
-          </li>
-          <li class="task-item">
-            <span>크리에이터샵 · 못산템 컬렉션 20종</span>
-            <span class="tag done">등록 완료 (~12/10)</span>
-          </li>
-          <li class="task-item">
-            <span>네이버 블로그 성분·임상 심층 리뷰 (마데카크림까지)</span>
-            <span class="tag done">발행 완료</span>
-          </li>
-          <li class="task-item">
-            <span>1주일 무승인 자동화 모드 (12/2 ~ 12/8)</span>
-            <span class="tag working">가동 중</span>
-          </li>
-        </ul>
+        <h2>📋 주간 운영 루틴 <span class="when">월·수·금 · 2개 루틴</span></h2>
+
+        <div class="timeline">
+          <div class="routine-head">📝 블로그 제품 뜯어보기 — 주 3회</div>
+          <div class="tl-item">
+            <div class="tl-time">10:00<small>월·수·금</small></div>
+            <div class="tl-body">
+              <b>네이버 블로그 리뷰 1편</b>
+              <em>성분·함량·학술 근거까지 따진 K-뷰티 제품 후기</em>
+              <em>대표 사진 · 구매 버튼 · 못산템 링크까지 완성</em>
+            </div>
+          </div>
+
+          <div class="routine-head" style="margin-top:6px;">📺 제품 뜯어보기 쇼츠 — 주 3회</div>
+          <div class="tl-item">
+            <div class="tl-time">16:00<small>월·수·금</small></div>
+            <div class="tl-body">
+              <b>쇼츠 1편 제작 (주 3개 제품)</b>
+              <em>25~30초 세로 영상 · 4컷 구성 · 자체 검수</em>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">20:00<small>월·수·금</small></div>
+            <div class="tl-body">
+              <b>유튜브 쇼츠 · 네이버 클립 동시 예약 공개</b>
+              <em>유튜브 <b>@seoulmi</b> 주 3편 + 클립 <b>@seoulmi8</b> 주 3편</em>
+              <em>틱톡 업로드는 운영에서 제외</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="note">⏸️ 12/4(금)~12/6(일)은 네이버 채널 로그인 없이 원고·영상 준비만 진행하고, <b>12/7(월)부터 정상 가동</b>합니다.</div>
       </div>
 
       <div class="panel">
-        <h2>📋 SEOUL:MI 데일리 운영 루틴</h2>
+        <h2>✨ SEOUL:MI 채널 현황 <span class="when">12/4 기준</span></h2>
         <ul class="task-list">
           <li class="task-item">
-            <span>🌅 인터뷰 쇼츠 → 14시 예약 (12/8부터 주 2회 · 영&힙 컨셉)</span>
-            <span class="tag wait">월·목 10:00</span>
+            <span>
+              <b>유튜브 쇼츠 @seoulmi · 네이버 클립 @seoulmi8</b>
+              인터뷰 EP01~07 · 제품 뜯어보기 SPOTLIGHT 01~08
+            </span>
+            <span class="tag done">업로드 완료</span>
           </li>
           <li class="task-item">
-            <span>📝 네이버 블로그 리뷰 (재고 12개 소진 중 → 후 1일 1편)</span>
-            <span class="tag working">10 · 14 · 19시</span>
+            <span>
+              <b>네이버 블로그 성분·임상 심층 리뷰</b>
+              1~7번 발행 완료 (7번 잇퓨 순율 율무 크림)
+            </span>
+            <span class="tag done">7편 발행</span>
           </li>
           <li class="task-item">
-            <span>🎁 간편 경품(최대 5건) · 성분 좋은 뷰티 체험단</span>
-            <span class="tag working">매일 11:30</span>
+            <span>
+              <b>블로그 대기 원고</b>
+              8번 앰플엔 세라마이드샷 · 9번 뉴베리프 선크림
+            </span>
+            <span class="tag wait">원고·이미지 완료</span>
           </li>
           <li class="task-item">
-            <span>🌙 단품 스포트라이트 쇼츠 (재고 소진 중 → 후 1일 1편)</span>
-            <span class="tag working">12 · 16 · 20시</span>
+            <span>
+              <b>크리에이터샵 · 못산템 컬렉션</b>
+              EP01~EP07 제품 20종 등록
+            </span>
+            <span class="tag done">20종</span>
           </li>
           <li class="task-item">
-            <span>💬 네이버 블로그 진심 댓글 10건씩 × 3회 (하루 30건)</span>
-            <span class="tag working">11 · 16 · 21시</span>
+            <span>
+              <b>쇼츠 대기 제품</b>
+              EP05~EP07 9종 + 뉴베리프
+            </span>
+            <span class="tag wait">제작 대기</span>
           </li>
         </ul>
+        <div class="hint">
+          SPOTLIGHT 08 잇퓨 편까지 유튜브 업로드 완료 · 클립 게시 완료.
+          SPOTLIGHT 07 앰플엔 편은 유튜브 업로드 완료, 클립은 다음 로그인 때 등록 예정입니다.
+        </div>
       </div>
     </section>
 
     <footer>
-      아랑 비서실 · hoyblue90-web.github.io
+      아랑 비서실 · hoyblue90-web.github.io<br />
+      SEOUL:MI 전용 운영 현황 · 기준일 2026-12-04
     </footer>
   </div>
 
   <script>
     const modes = {
       schedule: {
-        pill: "🚀 1주일 무승인 자동화 가동 중 · 유튜브·클립 쇼츠 · 블로그 댓글 30건 루틴 세팅 완료",
-        speech: "대표님, 유튜브·클립 주력 전환에 맞춰 1주일 무승인 자동화랑 블로그 댓글 30건 루틴까지 다 세팅해 뒀어요! ✨"
+        pill: "🗓️ 루틴은 딱 2개 · 월·수·금 블로그 10:00 / 쇼츠 16:00 제작 → 20:00 예약",
+        speech: "대표님, 루틴 전부 정리하고 두 개만 남겼어요. 월·수·금 블로그 10시, 쇼츠는 16시에 만들고 20시에 예약! ✨"
       },
       shorts: {
-        pill: "📺 쇼츠 모드 · 유튜브(@seoulmi) · 네이버 클립(@seoulmi8) 14시·20시 예약",
-        speech: "오전 10시엔 길거리 인터뷰, 오후 5시엔 단품 스포트라이트로 하루 두 편씩 채워 올리고 있어요!"
+        pill: "📺 제품 뜯어보기 쇼츠 · 월·수·금 16:00 제작 → 20:00 예약 (유튜브·클립 주 3편씩)",
+        speech: "쇼츠는 16시에 만들고 20시에 유튜브랑 클립에 같이 올려요. 이번 주는 주 3개 제품까지!"
       },
       blog: {
-        pill: "📝 블로그 성장 · 심층 리뷰 매일 10시 + 진심 댓글 하루 30건(11·16·21시)",
-        speech: "성분·임상 리뷰는 기본이고, 하루 30건씩 진심 댓글 달아서 블로그 유입까지 끌어올리는 중이에요!"
+        pill: "📝 네이버 블로그 제품 뜯어보기 · 월·수·금 10:00 발행",
+        speech: "블로그는 성분이랑 함량, 근거까지 따져서 써요. 이번 8번 앰플엔·9번 뉴베리프 원고도 벌써 준비됐어요!"
       },
       shop: {
-        pill: "🛍️ 샵 관리 · 못산템 컬렉션 20종 공개 운영 중 (~12/10)",
-        speech: "어성초·아누아·마데카·북촌·망원동 20종까지 꽉 채웠어요! 12월 10일 전까지 수익화 달려 봐요!"
+        pill: "🛍️ 크리에이터샵 · 못산템 컬렉션 20종 운영 중",
+        speech: "못산템 컬렉션에 20종 담아뒀어요. 리뷰 글에도 쇼핑커넥트 링크 다 걸어두고 있으니 그대로 이어가면 됩니다!"
       }
     };
 
